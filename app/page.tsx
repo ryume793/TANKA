@@ -5,7 +5,7 @@ import { supabase } from '@/lib/supabase';
 import { PostForm } from '@/components/PostForm';
 import { FudaCard, type Post } from '@/components/FudaCard';
 
-// トップページ: 投稿フォーム + タイムライン（新しい順）
+// トップページ: 投稿フォーム + みんなの短歌（新しい順）
 export default function HomePage() {
   const [posts, setPosts] = useState<Post[]>([]);
 
@@ -56,7 +56,7 @@ export default function HomePage() {
         <PostForm onPosted={load} />
       </section>
       <section>
-        <h2>タイムライン</h2>
+        <h2>みんなの短歌</h2>
         <div style={{ display: 'flex', flexWrap: 'wrap', gap: 16 }}>
           {posts.map((post) => (
             <FudaCard key={post.id} post={post} />
