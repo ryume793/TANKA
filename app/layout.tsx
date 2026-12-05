@@ -14,6 +14,9 @@ export default function RootLayout({ children }: { children: ReactNode }) {
             <strong style={{ fontSize: 24, letterSpacing: 4 }}>TANKA DIARY</strong>
           </a>
           <span style={{ marginLeft: 12 }}>短歌で残す、毎日の日記</span>
+          <a href="/login" style={{ float: 'right', color: 'inherit' }}>
+            ログイン／新規登録
+          </a>
         </header>
         <main style={{ padding: 20 }}>{children}</main>
       </body>
