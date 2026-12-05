@@ -71,7 +71,17 @@ export function FudaCard({ post }: { post: Post }) {
         ))}
       </div>
       <div style={{ display: 'flex', justifyContent: 'space-between', marginTop: 8 }}>
-        <span>{post.pen_name ?? ''}</span>
+        <span>
+          <a href={`/u/${post.user_id}`} style={{ color: 'inherit' }}>
+            {post.pen_name ?? ''}
+          </a>
+          <span style={{ marginLeft: 8, color: '#888', fontSize: 12 }}>
+            {new Date(post.created_at).toLocaleDateString('ja-JP', {
+              month: 'long',
+              day: 'numeric',
+            })}
+          </span>
+        </span>
         {post.is_jiamari && (
           <span
             style={{
