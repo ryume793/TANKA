@@ -14,6 +14,7 @@ export default function UserDiaryPage({ params }: { params: { id: string } }) {
   const [isMe, setIsMe] = useState(false);
   const [following, setFollowing] = useState(false);
   const [loaded, setLoaded] = useState(false);
+  const [newName, setNewName] = useState('');
 
   const load = useCallback(async () => {
     const { data: me } = await supabase.auth.getUser();
@@ -124,6 +125,31 @@ export default function UserDiaryPage({ params }: { params: { id: string } }) {
         <button onClick={toggleFollow} style={{ marginBottom: 16 }}>
           {following ? 'フォロー中（押すと解除）' : 'フォローする'}
         </button>
+      )}
+      {isMe && loaded && (
+        <div style={{ marginBottom: 16 }}>
+          <input
+            value={newName}
+            onChange={(e) => setNewName(e.target.value)}
+            placeholder="著者名を変更"
+          />
+          <button
+            onClick={async () => {
+              if (!newName.trim()) return;
+              const { error } = await supabase
+                .from('users')
+                .update({ pen_name: newName.trim() })
+                .eq('id', userId);
+              if (!error) {
+                setPenName(newName.trim());
+                setNewName('');
+                location.reload();
+              }
+            }}
+          >
+            変更する
+          </button>
+        </div>
       )}
       <div style={{ display: 'flex', flexWrap: 'wrap', gap: 16 }}>
         {posts.map((post) => (
