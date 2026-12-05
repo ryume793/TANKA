@@ -74,6 +74,11 @@ export default function LoginPage() {
         {mode === 'signup' ? 'ログインはこちら' : '新規登録はこちら'}
       </button>
       {message && <p>{message}</p>}
+      <p style={{ color: '#777', fontSize: 13, marginTop: 16 }}>
+        メールアドレスはログインのためだけに使い、公開されません。
+        パスワードは暗号化して保存され、管理者にも見えません。
+        公開されるのは著者名と短歌だけです。
+      </p>
     </div>
   );
 }
