@@ -52,7 +52,7 @@ export default function HomePage() {
   return (
     <div>
       <p style={{ color: '#555', marginTop: 0 }}>
-        一日の出来事を短歌で残す日記です。下の句は、いいねを押した人だけが読めます。
+        今日という日を短歌で日記に残しましょう。いいねで下の句が読めますよ。
       </p>
       <section>
         <h2>一首よむ</h2>
