@@ -27,6 +27,14 @@ export function FudaCard({ post }: { post: Post }) {
   const [liked, setLiked] = useState(post.likedByMe);
   const [likeCount, setLikeCount] = useState(post.likeCount);
   const [showComments, setShowComments] = useState(false);
+  const [myId, setMyId] = useState<string | null>(null);
+
+  useEffect(() => {
+    supabase.auth.getUser().then(({ data }) => setMyId(data.user?.id ?? null));
+  }, []);
+
+  // 下の句は、作者本人か、いいねした人だけが読める
+  const revealed = liked || myId === post.user_id;
 
   const toggleLike = async () => {
     const { data } = await supabase.auth.getUser();
@@ -67,9 +75,24 @@ export function FudaCard({ post }: { post: Post }) {
         }}
       >
         {post.phrases.map((p, i) => (
-          <p key={i} style={{ margin: 0 }}>{p}</p>
+          <p
+            key={i}
+            style={{
+              margin: 0,
+              ...(i >= 3 && !revealed
+                ? { filter: 'blur(6px)', userSelect: 'none' as const }
+                : {}),
+            }}
+          >
+            {p}
+          </p>
         ))}
       </div>
+      {!revealed && (
+        <p style={{ textAlign: 'center', color: '#888', fontSize: 12, margin: '4px 0 0' }}>
+          下の句は、いいねで読めます
+        </p>
+      )}
       <div style={{ display: 'flex', justifyContent: 'space-between', marginTop: 8 }}>
         <span>
           <a href={`/u/${post.user_id}`} style={{ color: 'inherit' }}>
