@@ -3,6 +3,15 @@ import type { ReactNode } from 'react';
 export const metadata = {
   title: 'TANKA DIARY',
   description: '短歌（五七五七七）で残す、毎日の日記',
+  icons: {
+    icon: '/icons/icon-192.png',
+    apple: '/icons/apple-touch-icon.png',
+  },
+  appleWebApp: {
+    capable: true,
+    title: 'TANKA DIARY',
+    statusBarStyle: 'default',
+  },
 };
 
 export default function RootLayout({ children }: { children: ReactNode }) {
