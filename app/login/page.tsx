@@ -60,7 +60,7 @@ export default function LoginPage() {
       <h2>{mode === 'signup' ? '新規登録' : 'ログイン'}</h2>
       {mode === 'signup' && (
         <div>
-          <input value={penName} onChange={(e) => setPenName(e.target.value)} placeholder="ペンネーム" />
+          <input value={penName} onChange={(e) => setPenName(e.target.value)} placeholder="著者名（日記に表示される名前）" />
         </div>
       )}
       <div>
