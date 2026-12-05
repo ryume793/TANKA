@@ -1,8 +1,8 @@
 import type { ReactNode } from 'react';
 
 export const metadata = {
-  title: 'TANKA',
-  description: '短歌（五七五七七）だけを投稿できるSNS',
+  title: 'TANKA DIARY',
+  description: '短歌（五七五七七）で残す、毎日の日記',
 };
 
 export default function RootLayout({ children }: { children: ReactNode }) {
@@ -10,8 +10,10 @@ export default function RootLayout({ children }: { children: ReactNode }) {
     <html lang="ja">
       <body style={{ fontFamily: 'serif', margin: 0, background: '#faf7ef' }}>
         <header style={{ padding: '12px 20px', borderBottom: '1px solid #ddd' }}>
-          <strong style={{ fontSize: 24, letterSpacing: 4 }}>TANKA</strong>
-          <span style={{ marginLeft: 12 }}>短歌だけのSNS</span>
+          <a href="/" style={{ color: 'inherit', textDecoration: 'none' }}>
+            <strong style={{ fontSize: 24, letterSpacing: 4 }}>TANKA DIARY</strong>
+          </a>
+          <span style={{ marginLeft: 12 }}>短歌で残す、毎日の日記</span>
         </header>
         <main style={{ padding: 20 }}>{children}</main>
       </body>
