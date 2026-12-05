@@ -27,6 +27,16 @@ export default function RootLayout({ children }: { children: ReactNode }) {
           <HeaderAuth />
         </header>
         <main style={{ padding: 20 }}>{children}</main>
+        <footer
+          style={{
+            padding: '16px 20px',
+            borderTop: '1px solid #ddd',
+            color: '#888',
+            fontSize: 12,
+          }}
+        >
+          投稿された短歌の権利は、それぞれの著者に帰属します。
+        </footer>
       </body>
     </html>
   );
