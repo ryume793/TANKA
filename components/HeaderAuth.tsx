@@ -32,9 +32,14 @@ export function HeaderAuth() {
 
   if (!userId) {
     return (
-      <a href="/login" style={{ float: 'right', color: 'inherit' }}>
-        ログイン／新規登録
-      </a>
+      <span style={{ float: 'right' }}>
+        <a href="/login?mode=login" style={{ color: 'inherit' }}>
+          ログイン
+        </a>
+        <a href="/login?mode=signup" style={{ color: 'inherit', marginLeft: 16 }}>
+          新規登録
+        </a>
+      </span>
     );
   }
 
