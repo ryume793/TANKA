@@ -1,6 +1,6 @@
 'use client';
 
-import { useState } from 'react';
+import { useEffect, useState } from 'react';
 import { supabase } from '@/lib/supabase';
 
 // ログイン／新規登録ページ。
@@ -10,8 +10,14 @@ export default function LoginPage() {
   const [email, setEmail] = useState('');
   const [password, setPassword] = useState('');
   const [penName, setPenName] = useState('');
-  const [mode, setMode] = useState<'login' | 'signup'>('signup');
+  const [mode, setMode] = useState<'login' | 'signup'>('login');
   const [message, setMessage] = useState('');
+
+  // ヘッダーの「ログイン」「新規登録」どちらから来たかで画面を分ける
+  useEffect(() => {
+    const m = new URLSearchParams(location.search).get('mode');
+    if (m === 'signup' || m === 'login') setMode(m);
+  }, []);
 
   const ensureProfile = async (userId: string) => {
     const { data: existing } = await supabase
