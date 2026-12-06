@@ -30,7 +30,7 @@ export default function UserDiaryPage({ params }: { params: { id: string } }) {
     const { data } = await supabase
       .from('posts')
       .select(
-        'id, user_id, phrase1, phrase2, phrase3, phrase4, phrase5, is_jiamari, design_theme, design_payload, created_at, users(pen_name), likes(count), comments(count)'
+        'id, user_id, phrase1, phrase2, phrase3, phrase4, phrase5, is_jiamari, design_theme, design_payload, created_at, users!posts_user_id_fkey(pen_name), likes(count), comments(count)'
       )
       .eq('user_id', userId)
       .order('created_at', { ascending: false })
