@@ -29,6 +29,18 @@ export function PostForm({ onPosted }: { onPosted?: () => void }) {
       return;
     }
     const theme = pickTheme(phrases);
+    // プロフィール行が無いと外部キー制約で投稿できないため、先に用意する
+    const { data: profile } = await supabase
+      .from('users')
+      .select('id')
+      .eq('id', user.id)
+      .maybeSingle();
+    if (!profile) {
+      const saved =
+        (typeof localStorage !== 'undefined' && localStorage.getItem('tanka_pen_name')) ||
+        'ななし';
+      await supabase.from('users').insert({ id: user.id, pen_name: saved });
+    }
     const { error } = await supabase.from('posts').insert({
       user_id: user.id,
       phrase1: phrases[0],
