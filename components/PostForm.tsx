@@ -9,6 +9,7 @@ import { supabase } from '@/lib/supabase';
 // 字足らずがある間は投稿できない。字余りは投稿でき、札に印が付く。
 export function PostForm({ onPosted }: { onPosted?: () => void }) {
   const [phrases, setPhrases] = useState<string[]>(['', '', '', '', '']);
+  const [visibility, setVisibility] = useState<'public' | 'followers' | 'private'>('public');
   const [sending, setSending] = useState(false);
   const check = useMemo(() => checkTanka(phrases), [phrases]);
 
@@ -52,6 +53,7 @@ export function PostForm({ onPosted }: { onPosted?: () => void }) {
       counts: check.counts,
       is_jiamari: check.isJiamari,
       design_theme: theme.id,
+      visibility,
     });
     setSending(false);
     if (error) {
@@ -80,6 +82,18 @@ export function PostForm({ onPosted }: { onPosted?: () => void }) {
         </div>
       ))}
       {check.isJiamari && <p>字余りの歌です。札に「字余り」の印が付きます。</p>}
+      <div style={{ display: 'flex', gap: 8, alignItems: 'center', margin: '8px 0' }}>
+        <label htmlFor="visibility">公開範囲</label>
+        <select
+          id="visibility"
+          value={visibility}
+          onChange={(e) => setVisibility(e.target.value as 'public' | 'followers' | 'private')}
+        >
+          <option value="public">公開</option>
+          <option value="followers">フォロワーのみ</option>
+          <option value="private">非公開</option>
+        </select>
+      </div>
       <button onClick={submit} disabled={!check.canPost || sending}>
         札にして投稿する
       </button>
