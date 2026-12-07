@@ -152,7 +152,7 @@ export default function UserDiaryPage({ params }: { params: { id: string } }) {
           </button>
         </div>
       )}
-      <div style={{ display: 'flex', flexWrap: 'wrap', gap: 16 }}>
+      <div style={{ display: 'flex', flexWrap: 'wrap', gap: 16, justifyContent: 'center' }}>
         {posts.map((post) => (
           <FudaCard key={post.id} post={post} />
         ))}
