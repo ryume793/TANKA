@@ -89,6 +89,7 @@ export function FudaCard({ post }: { post: Post }) {
           letterSpacing: 2,
           minHeight: 260,
           margin: '0 auto',
+          color: post.design_theme === 'moon' ? '#f7f1de' : undefined,
         }}
       >
         {post.phrases.map((p, i) => (
