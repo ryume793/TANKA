@@ -25,6 +25,7 @@ export default function RootLayout({ children }: { children: ReactNode }) {
           href="https://fonts.googleapis.com/css2?family=Yuji+Mai&family=Yuji+Syuku&family=Zen+Old+Mincho:wght@400;700&display=swap"
           rel="stylesheet"
         />
+        <style>{`@font-face { font-family: 'Kouzan Gyosho'; src: url('/fonts/kouzan-gyosho.woff2') format('woff2'); font-display: swap; }`}</style>
       </head>
       <body
         style={{
