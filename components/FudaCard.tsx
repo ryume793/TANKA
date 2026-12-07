@@ -85,7 +85,7 @@ export function FudaCard({ post }: { post: Post }) {
       <div
         style={{
           writingMode: 'vertical-rl',
-          fontFamily: "'Yuji Mai', 'Yuji Syuku', 'Zen Old Mincho', serif",
+          fontFamily: "'Kouzan Gyosho', 'Yuji Mai', 'Yuji Syuku', 'Zen Old Mincho', serif",
           fontSize: 22,
           lineHeight: 1.95,
           letterSpacing: 2,
