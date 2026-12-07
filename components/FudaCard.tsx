@@ -74,7 +74,8 @@ export function FudaCard({ post }: { post: Post }) {
       style={{
         background: bgImage ? `url(${bgImage}) center/cover` : theme.background,
         border: `2px solid ${theme.accent}`,
-        borderRadius: 8,
+        borderRadius: 12,
+        boxShadow: '0 6px 18px rgba(90, 70, 30, 0.20), inset 0 0 0 4px rgba(255,255,255,0.25)',
         padding: 16,
         width: 180,
       }}
@@ -82,8 +83,10 @@ export function FudaCard({ post }: { post: Post }) {
       <div
         style={{
           writingMode: 'vertical-rl',
-          fontSize: 20,
-          lineHeight: 2,
+          fontFamily: "'Yuji Syuku', 'Zen Old Mincho', serif",
+          fontSize: 23,
+          lineHeight: 2.1,
+          letterSpacing: 2,
           minHeight: 260,
           margin: '0 auto',
         }}
