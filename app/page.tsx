@@ -14,7 +14,7 @@ export default function HomePage() {
     const { data } = await supabase
       .from('posts')
       .select(
-        'id, user_id, phrase1, phrase2, phrase3, phrase4, phrase5, is_jiamari, design_theme, design_payload, created_at, users!posts_user_id_fkey(pen_name), likes(count), comments(count)'
+        'id, user_id, phrase1, phrase2, phrase3, phrase4, phrase5, is_jiamari, design_theme, design_payload, created_at, visibility, users!posts_user_id_fkey(pen_name), likes(count), comments(count)'
       )
       .order('created_at', { ascending: false })
       .limit(50);
@@ -41,6 +41,7 @@ export default function HomePage() {
         likeCount: p.likes?.[0]?.count ?? 0,
         likedByMe: myLikes.has(p.id),
         commentCount: p.comments?.[0]?.count ?? 0,
+        visibility: p.visibility ?? 'public',
       }))
     );
   }, []);
