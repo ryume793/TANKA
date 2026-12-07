@@ -77,17 +77,19 @@ export function FudaCard({ post }: { post: Post }) {
         borderRadius: 12,
         boxShadow: '0 6px 18px rgba(90, 70, 30, 0.20), inset 0 0 0 4px rgba(255,255,255,0.25)',
         padding: 16,
-        width: 180,
+        width: '100%',
+        maxWidth: 340,
+        boxSizing: 'border-box',
       }}
     >
       <div
         style={{
           writingMode: 'vertical-rl',
-          fontFamily: "'Yuji Syuku', 'Zen Old Mincho', serif",
-          fontSize: 23,
-          lineHeight: 2.1,
+          fontFamily: "'Yuji Mai', 'Yuji Syuku', 'Zen Old Mincho', serif",
+          fontSize: 22,
+          lineHeight: 1.95,
           letterSpacing: 2,
-          minHeight: 260,
+          minHeight: 250,
           margin: '0 auto',
           color: post.design_theme === 'moon' ? '#f7f1de' : undefined,
         }}
