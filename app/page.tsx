@@ -61,7 +61,7 @@ export default function HomePage() {
       </section>
       <section>
         <h2>みんなの短歌</h2>
-        <div style={{ display: 'flex', flexWrap: 'wrap', gap: 16 }}>
+        <div style={{ display: 'flex', flexWrap: 'wrap', gap: 16, justifyContent: 'center' }}>
           {posts.map((post) => (
             <FudaCard key={post.id} post={post} />
           ))}
