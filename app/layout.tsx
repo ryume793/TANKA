@@ -18,12 +18,37 @@ export const metadata = {
 export default function RootLayout({ children }: { children: ReactNode }) {
   return (
     <html lang="ja">
-      <body style={{ fontFamily: 'serif', margin: 0, background: '#faf7ef' }}>
-        <header style={{ padding: '12px 20px', borderBottom: '1px solid #ddd' }}>
+      <head>
+        <link rel="preconnect" href="https://fonts.googleapis.com" />
+        <link rel="preconnect" href="https://fonts.gstatic.com" crossOrigin="anonymous" />
+        <link
+          href="https://fonts.googleapis.com/css2?family=Yuji+Syuku&family=Zen+Old+Mincho:wght@400;700&display=swap"
+          rel="stylesheet"
+        />
+      </head>
+      <body
+        style={{
+          fontFamily: "'Zen Old Mincho', serif",
+          margin: 0,
+          background: '#f7f2e7',
+          backgroundImage:
+            'radial-gradient(rgba(180,150,80,0.07) 1px, transparent 1px), radial-gradient(rgba(180,150,80,0.05) 1px, transparent 1px)',
+          backgroundSize: '22px 22px, 46px 46px',
+          backgroundPosition: '0 0, 11px 23px',
+          color: '#2b2620',
+        }}
+      >
+        <header
+          style={{
+            padding: '14px 20px',
+            borderBottom: '2px solid #c9a227',
+            background: 'rgba(255,252,245,0.85)',
+          }}
+        >
           <a href="/" style={{ color: 'inherit', textDecoration: 'none' }}>
             <strong style={{ fontSize: 24, letterSpacing: 4 }}>TANKA DIARY</strong>
           </a>
-          <span style={{ marginLeft: 12 }}>短歌で残す、毎日の日記</span>
+          <span style={{ marginLeft: 12, color: '#8a6d2f' }}>短歌で残す、毎日の日記</span>
           <HeaderAuth />
         </header>
         <main style={{ padding: 20 }}>{children}</main>
