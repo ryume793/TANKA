@@ -12,18 +12,18 @@ export type DesignTheme = {
 };
 
 export const DESIGN_THEMES: DesignTheme[] = [
-  { id: 'sakura', keywords: ['さくら', 'はな', 'はる'], background: '#f7e3e8', accent: '#c96f83', pattern: 'sakura' },
-  { id: 'snow', keywords: ['ゆき', 'ふゆ', 'しも'], background: '#eef3f6', accent: '#7d99ae', pattern: 'snow' },
-  { id: 'sea', keywords: ['うみ', 'なみ', 'かわ', 'みず'], background: '#e2ecf5', accent: '#33608c', pattern: 'wave' },
-  { id: 'moon', keywords: ['つき', 'ほし', 'よる', 'よぞら'], background: '#232c4a', accent: '#d9b45c', pattern: 'star' },
-  { id: 'momiji', keywords: ['もみじ', 'あき', 'はっぱ'], background: '#f9e8d8', accent: '#b5502a', pattern: 'leaf' },
-  { id: 'mountain', keywords: ['やま', 'もり', 'かぜ', 'そら'], background: '#e6efe4', accent: '#3f6b4f', pattern: 'stripe' },
+  { id: 'sakura', keywords: ['さくら', 'はな', 'はる'], background: 'linear-gradient(160deg, #fdf3f5 0%, #f7dbe4 55%, #f3c9d6 100%)', accent: '#c96f83', pattern: 'sakura' },
+  { id: 'snow', keywords: ['ゆき', 'ふゆ', 'しも'], background: 'linear-gradient(160deg, #ffffff 0%, #eef3f6 60%, #dde8ef 100%)', accent: '#7d99ae', pattern: 'snow' },
+  { id: 'sea', keywords: ['うみ', 'なみ', 'かわ', 'みず'], background: 'linear-gradient(160deg, #f2f8fc 0%, #d9e9f4 60%, #bfd9ee 100%)', accent: '#33608c', pattern: 'wave' },
+  { id: 'moon', keywords: ['つき', 'ほし', 'よる', 'よぞら'], background: 'linear-gradient(165deg, #2c3a63 0%, #232c4a 55%, #141b31 100%)', accent: '#d9b45c', pattern: 'star' },
+  { id: 'momiji', keywords: ['もみじ', 'あき', 'はっぱ'], background: 'linear-gradient(160deg, #fdf6ec 0%, #f9e3cb 55%, #f2cf9f 100%)', accent: '#b5502a', pattern: 'leaf' },
+  { id: 'mountain', keywords: ['やま', 'もり', 'かぜ', 'そら'], background: 'linear-gradient(160deg, #f4f8f1 0%, #e2eee0 60%, #cfdfc9 100%)', accent: '#3f6b4f', pattern: 'stripe' },
 ];
 
 export const PLAIN_THEME: DesignTheme = {
   id: 'plain',
   keywords: [],
-  background: '#f5efe0',
+  background: 'linear-gradient(160deg, #fbf7ec 0%, #f5efe0 60%, #eadfc6 100%)',
   accent: '#8a7a5c',
   pattern: 'none',
 };
