@@ -1,5 +1,6 @@
 import type { ReactNode } from 'react';
 import { HeaderAuth } from '@/components/HeaderAuth';
+import { PlayCounter } from '@/components/PlayCounter';
 
 export const metadata = {
   title: 'TANKA DIARY',
@@ -62,6 +63,7 @@ export default function RootLayout({ children }: { children: ReactNode }) {
           }}
         >
           投稿された短歌の権利は、それぞれの著者に帰属します。
+          <PlayCounter />
         </footer>
       </body>
     </html>
